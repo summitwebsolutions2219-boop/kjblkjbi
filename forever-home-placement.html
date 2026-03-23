@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Forever Home Senior Placement — Arizona Eldercare Advisors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6f0;
+    --cream-dark: #f2ebe0;
+    --white: #ffffff;
+    --green: #4a7a3e;
+    --green-light: #6a9e5e;
+    --green-dim: rgba(74,122,62,0.12);
+    --brown: #8b6340;
+    --brown-light: #a07848;
+    --brown-dim: rgba(139,99,64,0.15);
+    --dark: #1e1a14;
+    --mid: #4a3c2a;
+    --grey: rgba(74,60,42,0.55);
+    --grey-dim: rgba(74,60,42,0.25);
+    --border: rgba(139,99,64,0.18);
+    --sage: #7a9e6e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5rem;
+    transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(250,246,240,0.97);
+    border-color: var(--border);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(74,60,42,0.06);
+  }
+  .nav-logo { text-decoration: none; display: flex; align-items: center; gap: 1rem; }
+  .nav-tree { font-size: 1.6rem; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--dark); line-height: 1;
+  }
+  .logo-main span { color: var(--green); font-style: italic; }
+  .logo-sub { font-size: 0.5rem; letter-spacing: 0.38em; text-transform: uppercase; color: var(--brown); margin-top: 0.15rem; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--grey); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--white);
+    padding: 0.7rem 1.8rem; text-decoration: none;
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 500; transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 10rem 5rem 6rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; bottom: -120px; left: -120px;
+    width: 350px; height: 350px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,122,62,0.06), transparent 70%);
+  }
+  .hero-eyebrow {
+    font-size: 0.6rem; letter-spacing: 0.42em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0; animation: fadeUp 0.9s 0.15s forwards;
+  }
+  .hero-eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: var(--green); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5.5vw, 6rem);
+    font-weight: 400; line-height: 1.05; color: var(--dark);
+    margin-bottom: 2rem; position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.9s 0.3s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--green); }
+  .hero-sub {
+    font-size: 0.95rem; line-height: 1.95; color: var(--grey);
+    max-width: 430px; margin-bottom: 1rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.9s 0.45s forwards;
+  }
+  .hero-free {
+    font-size: 0.72rem; color: var(--brown); letter-spacing: 0.15em;
+    font-weight: 500; margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.9s 0.55s forwards;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-free::before { content: '✦'; font-size: 0.5rem; }
+  .hero-btns {
+    display: flex; gap: 1.2rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .btn-green {
+    background: var(--green); color: var(--white);
+    padding: 1rem 2.5rem; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none; font-weight: 500;
+    transition: background 0.3s, transform 0.2s; display: inline-block;
+  }
+  .btn-green:hover { background: var(--green-light); transform: translateY(-2px); }
+  .btn-outline-green {
+    color: var(--dark); font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none;
+    border: 1px solid var(--border); padding: 1rem 2rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-outline-green:hover { border-color: var(--green); color: var(--green); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, #e8f0e4 0%, #d4e8cc 40%, #c0d8b4 100%);
+  }
+  /* Decorative leaf/nature elements */
+  .hero-nature {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-badge {
+    position: absolute; bottom: 3rem; right: 3rem; z-index: 3;
+    background: rgba(250,246,240,0.95); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); padding: 1.5rem 2rem; text-align: center;
+    box-shadow: 0 8px 30px rgba(74,60,42,0.1);
+  }
+  .badge-free {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; color: var(--green); margin-bottom: 0.3rem;
+  }
+  .badge-main { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--dark); font-weight: 500; }
+  .badge-sub { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); margin-top: 0.3rem; }
+
+  .hero-pill {
+    position: absolute; top: 3rem; left: 3rem; z-index: 3;
+    background: var(--green); color: var(--white);
+    padding: 0.5rem 1.2rem; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap { overflow: hidden; background: var(--green); padding: 0.85rem 0; }
+  .marquee-inner { display: flex; gap: 4rem; width: max-content; animation: marquee 30s linear infinite; }
+  .marquee-item {
+    font-size: 0.62rem; letter-spacing: 0.32em; text-transform: uppercase;
+    color: rgba(255,255,255,0.88); white-space: nowrap; font-weight: 400;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .marquee-item::after { content: '✦'; font-size: 0.4rem; opacity: 0.6; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── HOW IT WORKS (Interactive) ── */
+  .how { padding: 8rem 5rem; background: var(--white); }
+  .sec-tag {
+    font-size: 0.58rem; letter-spacing: 0.42em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .sec-tag::before { content: ''; width: 2.5rem; height: 1px; background: var(--green); }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 3.8vw, 4rem); font-weight: 400;
+    color: var(--dark); line-height: 1.05; margin-bottom: 4rem;
+  }
+  .sec-title em { font-style: italic; color: var(--green); }
+
+  .steps-tabs { display: flex; gap: 0; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+  .step-tab {
+    padding: 1.2rem 2rem; font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; cursor: pointer; color: var(--grey);
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.3s; font-weight: 400; display: flex; align-items: center; gap: 0.6rem;
+    background: none; border-top: none; border-left: none; border-right: none;
+    font-family: 'Jost', sans-serif;
+  }
+  .step-tab:hover { color: var(--green); }
+  .step-tab.active { color: var(--green); border-bottom-color: var(--green); font-weight: 500; }
+  .step-tab .tab-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--green-dim); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 600; flex-shrink: 0; transition: background 0.3s;
+  }
+  .step-tab.active .tab-num { background: var(--green); color: #fff; }
+
+  .step-panels { }
+  .step-panel { display: none; padding: 3rem 0; }
+  .step-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .panel-text { }
+  .panel-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: rgba(74,122,62,0.12); line-height: 1; font-weight: 500; margin-bottom: 0.5rem;
+  }
+  .panel-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--dark); margin-bottom: 1rem; }
+  .panel-desc { font-size: 0.88rem; line-height: 1.95; color: var(--grey); }
+  .panel-visual {
+    background: var(--cream-dark); border: 1px solid var(--border);
+    padding: 3rem; display: flex; align-items: center; justify-content: center;
+    min-height: 280px; position: relative; overflow: hidden;
+  }
+  .panel-icon { font-size: 5rem; opacity: 0.7; }
+
+  /* ── SERVICES ── */
+  .services { padding: 8rem 5rem; background: var(--cream); }
+  .svcs-header { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; margin-bottom: 5rem; }
+  .svcs-desc { font-size: 0.88rem; line-height: 1.9; color: var(--grey); }
+  .svcs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .svc-card {
+    background: var(--white); padding: 2.8rem 2.5rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.35s, transform 0.35s, box-shadow 0.35s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .svc-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(74,122,62,0.1);
+  }
+  .svc-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--green), var(--sage));
+    transform: scaleX(0); transition: transform 0.4s; transform-origin: left;
+  }
+  .svc-card:hover::before { transform: scaleX(1); }
+  .svc-icon { font-size: 2.2rem; margin-bottom: 1.5rem; }
+  .svc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--dark);
+    margin-bottom: 0.8rem; transition: color 0.3s;
+  }
+  .svc-card:hover .svc-name { color: var(--green); }
+  .svc-desc { font-size: 0.8rem; line-height: 1.8; color: var(--grey); }
+
+  /* ── FAQ ACCORDION ── */
+  .faq { padding: 8rem 5rem; background: var(--white); }
+  .faq-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+  .faq-list { display: flex; flex-direction: column; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-size: 0.9rem; color: var(--dark); font-weight: 400;
+    transition: color 0.3s; user-select: none;
+  }
+  .faq-q:hover { color: var(--green); }
+  .faq-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--green); flex-shrink: 0; transition: all 0.3s;
+    font-weight: 300;
+  }
+  .faq-item.open .faq-icon { background: var(--green); color: #fff; transform: rotate(45deg); }
+  .faq-a {
+    font-size: 0.82rem; line-height: 1.85; color: var(--grey);
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.5rem; }
+
+  .faq-right { display: flex; flex-direction: column; justify-content: center; }
+  .faq-cta-box {
+    background: var(--green); padding: 3rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .faq-cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400; color: #fff; line-height: 1.1;
+  }
+  .faq-cta-title em { font-style: italic; }
+  .faq-cta-desc { font-size: 0.82rem; color: rgba(255,255,255,0.75); line-height: 1.8; }
+  .faq-cta-btn {
+    background: #fff; color: var(--green);
+    padding: 1rem 2rem; font-size: 0.68rem; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none; font-weight: 600;
+    display: inline-block; align-self: flex-start; transition: all 0.3s;
+  }
+  .faq-cta-btn:hover { background: var(--cream); transform: translateY(-2px); }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--cream-dark);
+  }
+  .about-visual {
+    background: linear-gradient(145deg, #c0d8b4, #a8c89a, #8ab87e);
+    position: relative; overflow: hidden; min-height: 500px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-grid {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: linear-gradient(var(--white) 1px, transparent 1px), linear-gradient(90deg, var(--white) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .about-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 85%; position: relative; z-index: 2; }
+  .astat {
+    background: rgba(250,246,240,0.88); backdrop-filter: blur(6px);
+    padding: 2.5rem 2rem; text-align: center;
+    transition: background 0.3s;
+  }
+  .astat:hover { background: rgba(250,246,240,0.98); }
+  .astat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--green); line-height: 1; font-weight: 500; }
+  .astat-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); margin-top: 0.4rem; }
+  .about-content { padding: 6rem 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .about-body { font-size: 0.9rem; line-height: 1.95; color: var(--grey); margin-bottom: 1.5rem; margin-top: 1.5rem; }
+  .contact-rows { display: flex; flex-direction: column; margin-top: 2rem; }
+  .contact-row {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.2rem 0; border-bottom: 1px solid var(--border);
+    font-size: 0.85rem; color: var(--grey);
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .cr-icon { font-size: 1rem; color: var(--green); flex-shrink: 0; }
+  .cr-label { font-size: 0.52rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--grey-dim); margin-bottom: 0.15rem; }
+  .contact-row a { color: var(--grey); text-decoration: none; transition: color 0.3s; }
+  .contact-row a:hover { color: var(--green); }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 9rem 5rem; background: var(--dark);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,122,62,0.1), transparent 70%);
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 4.5vw, 5rem); font-weight: 400;
+    color: var(--cream); line-height: 1.05;
+  }
+  .cta-title em { font-style: italic; color: var(--green-light); }
+  .cta-right { display: flex; flex-direction: column; gap: 1.8rem; }
+  .cta-detail { display: flex; align-items: center; gap: 1.2rem; font-size: 0.88rem; color: rgba(250,246,240,0.65); }
+  .cd-icon { font-size: 1.1rem; color: var(--green-light); flex-shrink: 0; }
+  .cta-detail a { color: inherit; text-decoration: none; transition: color 0.3s; }
+  .cta-detail a:hover { color: var(--green-light); }
+  .cta-btns { display: flex; gap: 1rem; margin-top: 0.5rem; flex-wrap: wrap; }
+  .btn-cta {
+    background: var(--green); color: #fff;
+    padding: 1.1rem 2.5rem; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none; font-weight: 500;
+    transition: background 0.3s, transform 0.2s; display: inline-block;
+  }
+  .btn-cta:hover { background: var(--green-light); transform: translateY(-2px); }
+  .btn-cta-ghost {
+    color: var(--cream); font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none;
+    border: 1px solid rgba(250,246,240,0.2); padding: 1.1rem 2rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-cta-ghost:hover { border-color: var(--green-light); color: var(--green-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); border-top: 1px solid rgba(74,122,62,0.15);
+    padding: 3rem 5rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); }
+  .footer-logo span { color: var(--green-light); font-style: italic; }
+  .footer-copy { font-size: 0.58rem; letter-spacing: 0.12em; color: rgba(250,246,240,0.28); }
+  .footer-contact { font-size: 0.72rem; color: var(--green-light); letter-spacing: 0.1em; }
+
+  /* ── FLOATING CONTACT BUTTON ── */
+  .float-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: var(--green); color: #fff;
+    padding: 1rem 1.8rem; font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; text-decoration: none; font-weight: 500;
+    box-shadow: 0 8px 30px rgba(74,122,62,0.4);
+    display: flex; align-items: center; gap: 0.6rem;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.9s 1s forwards; opacity: 0;
+  }
+  .float-btn:hover { background: var(--green-light); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(74,122,62,0.5); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:translateY(0)} }
+
+  @media (max-width: 960px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, .about, .cta-section { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .how, .services, .faq { padding: 5rem 1.5rem; }
+    .svcs-header { grid-template-columns: 1fr; gap: 2rem; }
+    .svcs-grid { grid-template-columns: 1fr; }
+    .step-panel.active { grid-template-columns: 1fr; gap: 2rem; }
+    .faq-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-content { padding: 4rem 1.5rem; }
+    .cta-section { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    .steps-tabs { overflow-x: auto; }
+    .float-btn { bottom: 1rem; right: 1rem; padding: 0.8rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING CTA -->
+<a class="float-btn" href="tel:4809399731">📞 Free Consultation</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <span class="nav-tree">🌳</span>
+    <div class="logo-text">
+      <span class="logo-main">Forever <span>Home</span></span>
+      <span class="logo-sub">Senior Placement · Arizona</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:4809399731">Free Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Trusted Arizona Eldercare Advisors</div>
+    <h1 class="hero-title">
+      Finding the<br>
+      <em>perfect home</em><br>
+      for your loved one.
+    </h1>
+    <p class="hero-sub">
+      We guide Arizona families through the emotional process of finding the right assisted living, memory care, or residential home for their seniors — with compassion, expertise, and zero cost to families.
+    </p>
+    <div class="hero-free">Our service is completely FREE to families</div>
+    <div class="hero-btns">
+      <a class="btn-green" href="tel:4809399731">📞 Free Consultation</a>
+      <a class="btn-outline-green" href="#how">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Nature SVG scene -->
+    <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.4">
+      <!-- Background hills -->
+      <ellipse cx="250" cy="620" rx="350" ry="120" fill="#8ab87e" opacity="0.4"/>
+      <ellipse cx="100" cy="580" rx="200" ry="80" fill="#6a9e5e" opacity="0.3"/>
+      <ellipse cx="420" cy="570" rx="180" ry="70" fill="#4a7a3e" opacity="0.3"/>
+      <!-- Big tree left -->
+      <rect x="92" y="320" width="16" height="120" rx="4" fill="#8b6340" opacity="0.7"/>
+      <ellipse cx="100" cy="290" rx="55" ry="45" fill="#4a7a3e" opacity="0.6"/>
+      <ellipse cx="100" cy="258" rx="42" ry="38" fill="#5a8e50" opacity="0.7"/>
+      <ellipse cx="100" cy="230" rx="30" ry="28" fill="#6a9e5e" opacity="0.8"/>
+      <!-- Big tree right -->
+      <rect x="382" y="340" width="16" height="100" rx="4" fill="#8b6340" opacity="0.7"/>
+      <ellipse cx="390" cy="310" rx="50" ry="42" fill="#4a7a3e" opacity="0.6"/>
+      <ellipse cx="390" cy="280" rx="38" ry="34" fill="#5a8e50" opacity="0.7"/>
+      <ellipse cx="390" cy="254" rx="26" ry="25" fill="#6a9e5e" opacity="0.8"/>
+      <!-- Small house -->
+      <rect x="200" y="360" width="100" height="80" rx="3" fill="rgba(250,246,240,0.6)"/>
+      <polygon points="195,360 250,310 305,360" fill="rgba(139,99,64,0.5)"/>
+      <rect x="228" y="390" width="24" height="50" rx="2" fill="rgba(139,99,64,0.3)"/>
+      <rect x="205" y="375" width="22" height="18" rx="2" fill="rgba(74,122,62,0.3)"/>
+      <rect x="273" y="375" width="22" height="18" rx="2" fill="rgba(74,122,62,0.3)"/>
+      <!-- Path -->
+      <path d="M250 440 Q240 480 230 520 Q250 530 270 520 Q260 480 250 440Z" fill="rgba(139,99,64,0.2)"/>
+      <!-- Birds -->
+      <path d="M150 180 Q160 175 170 180" fill="none" stroke="rgba(74,122,62,0.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M320 150 Q330 145 340 150" fill="none" stroke="rgba(74,122,62,0.5)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="hero-pill"><div class="pill-dot"></div>Always Available · Free Service</div>
+    <div class="hero-badge">
+      <div class="badge-free">Completely</div>
+      <div class="badge-main">Free to Families</div>
+      <div class="badge-sub">No cost, no obligation</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Assisted Living</span>
+    <span class="marquee-item">Memory Care</span>
+    <span class="marquee-item">Residential Care Homes</span>
+    <span class="marquee-item">Independent Living</span>
+    <span class="marquee-item">Free to Families</span>
+    <span class="marquee-item">San Tan Valley · Phoenix · Scottsdale</span>
+    <span class="marquee-item">Eldercare Advisors</span>
+    <span class="marquee-item">Free Consultation</span>
+    <span class="marquee-item">Assisted Living</span>
+    <span class="marquee-item">Memory Care</span>
+    <span class="marquee-item">Residential Care Homes</span>
+    <span class="marquee-item">Independent Living</span>
+    <span class="marquee-item">Free to Families</span>
+    <span class="marquee-item">San Tan Valley · Phoenix · Scottsdale</span>
+    <span class="marquee-item">Eldercare Advisors</span>
+    <span class="marquee-item">Free Consultation</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS — INTERACTIVE TABS -->
+<section class="how" id="how">
+  <div class="sec-tag">How It Works</div>
+  <h2 class="sec-title">Simple. Compassionate.<br><em>Completely free.</em></h2>
+
+  <div class="steps-tabs">
+    <button class="step-tab active" onclick="showStep(0, this)">
+      <span class="tab-num">1</span> Initial Consultation
+    </button>
+    <button class="step-tab" onclick="showStep(1, this)">
+      <span class="tab-num">2</span> Needs Assessment
+    </button>
+    <button class="step-tab" onclick="showStep(2, this)">
+      <span class="tab-num">3</span> Community Matching
+    </button>
+    <button class="step-tab" onclick="showStep(3, this)">
+      <span class="tab-num">4</span> Tours & Placement
+    </button>
+    <button class="step-tab" onclick="showStep(4, this)">
+      <span class="tab-num">5</span> Ongoing Support
+    </button>
+  </div>
+
+  <div class="step-panels">
+    <div class="step-panel active">
+      <div class="panel-text">
+        <div class="panel-num">01</div>
+        <h3 class="panel-title">We Listen First</h3>
+        <p class="panel-desc">It starts with a free, no-pressure phone call or meeting. We take the time to truly understand your loved one's situation, health needs, preferences, and your family's concerns. This isn't a sales call — it's a conversation with someone who genuinely cares.</p>
+      </div>
+      <div class="panel-visual"><div class="panel-icon">📞</div></div>
+    </div>
+    <div class="step-panel">
+      <div class="panel-text">
+        <div class="panel-num">02</div>
+        <h3 class="panel-title">Understanding Every Need</h3>
+        <p class="panel-desc">We conduct a thorough assessment of your loved one's medical, social, and personal needs. Whether it's memory care requirements, mobility considerations, dietary needs, or budget — we factor everything in before making any recommendations.</p>
+      </div>
+      <div class="panel-visual"><div class="panel-icon">📋</div></div>
+    </div>
+    <div class="step-panel">
+      <div class="panel-text">
+        <div class="panel-num">03</div>
+        <h3 class="panel-title">Perfect Match, Every Time</h3>
+        <p class="panel-desc">Using our deep knowledge of Arizona's senior communities and care homes, we personally match your loved one to facilities that fit their needs, personality, and budget. We only recommend places we know and trust from personal visits.</p>
+      </div>
+      <div class="panel-visual"><div class="panel-icon">🏡</div></div>
+    </div>
+    <div class="step-panel">
+      <div class="panel-text">
+        <div class="panel-num">04</div>
+        <h3 class="panel-title">We're With You Every Step</h3>
+        <p class="panel-desc">We accompany you on tours, answer questions, and help you compare options side by side. When you've found the right place, we assist with the transition and make sure the move is as smooth and stress-free as possible.</p>
+      </div>
+      <div class="panel-visual"><div class="panel-icon">🤝</div></div>
+    </div>
+    <div class="step-panel">
+      <div class="panel-text">
+        <div class="panel-num">05</div>
+        <h3 class="panel-title">We Don't Disappear After Placement</h3>
+        <p class="panel-desc">Our relationship doesn't end at move-in. We stay connected, check in on your loved one, and remain a resource for your family as needs evolve. Having a plan for all steps along the way means you're never navigating this alone.</p>
+      </div>
+      <div class="panel-visual"><div class="panel-icon">💚</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="svcs-header">
+    <div>
+      <div class="sec-tag">Our Services</div>
+      <h2 class="sec-title">Every option,<br><em>explored for you.</em></h2>
+    </div>
+    <p class="svcs-desc">We work with a wide network of trusted Arizona senior communities and care homes. Whatever level of care your loved one needs — we know the right place.</p>
+  </div>
+  <div class="svcs-grid">
+    <div class="svc-card">
+      <div class="svc-icon">🏠</div>
+      <h3 class="svc-name">Assisted Living</h3>
+      <p class="svc-desc">For seniors who need some daily support but value their independence. We match them with communities that feel like home, not a facility.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🧠</div>
+      <h3 class="svc-name">Memory Care</h3>
+      <p class="svc-desc">Specialized placement for loved ones with Alzheimer's or dementia. We know which communities provide the safest, most compassionate memory care in Arizona.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🌿</div>
+      <h3 class="svc-name">Residential Care Homes</h3>
+      <p class="svc-desc">Small, intimate care homes offering personalized attention in a true home setting. Often the best option for seniors who want a family-like environment.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🌟</div>
+      <h3 class="svc-name">Independent Living</h3>
+      <p class="svc-desc">For active seniors who want community, amenities, and peace of mind without needing daily care assistance. We find communities that match their lifestyle.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🗓️</div>
+      <h3 class="svc-name">Future Planning</h3>
+      <p class="svc-desc">Don't wait for a crisis. We help families plan ahead so when the time comes, you have options, not panic. A plan today means peace of mind tomorrow.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">📚</div>
+      <h3 class="svc-name">Resources & Referrals</h3>
+      <p class="svc-desc">We connect families with trusted referral partners — from home health aides to legal resources — making sure you have everything you need at every stage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ACCORDION -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div>
+      <div class="sec-tag">FAQ</div>
+      <h2 class="sec-title" style="margin-bottom:2.5rem">Questions families<br><em>always ask us.</em></h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            Is your service really free for families?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Yes — 100% free. We are paid by the senior living communities we work with, similar to how a real estate agent works. You receive expert guidance, tours, and placement support at absolutely no cost to you or your family.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            How quickly can you help?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">We can begin immediately. Whether you're planning ahead or facing an urgent situation like a hospital discharge, we move at your pace. In urgent cases we've helped families find placements within 24-48 hours.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            What areas of Arizona do you serve?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">We primarily serve the greater Phoenix metro area including San Tan Valley, Scottsdale, Mesa, Tempe, Chandler, Gilbert, and surrounding communities. Contact us and we'll let you know if we can help in your specific area.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            What if my loved one has specific medical needs?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">That's exactly why we exist. We carefully assess medical, cognitive, and personal care needs before making any recommendations. We only suggest communities that are properly equipped and staffed to meet your loved one's specific requirements.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            Should I plan ahead or wait until we need it?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Always plan ahead. Don't wait until an untimely fall or hospital visit forces your hand. Planning ahead gives you more options, less stress, and the ability to make the best decision — not just the fastest one. We offer free consultations for future planning too.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            Do you visit the communities you recommend?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Yes — we personally know and have visited the communities in our network. We only recommend places we trust and believe in. Your loved one's safety, comfort, and dignity always come first.</div>
+        </div>
+      </div>
+    </div>
+    <div class="faq-right">
+      <div class="faq-cta-box">
+        <h3 class="faq-cta-title">Still have<br><em>questions?</em></h3>
+        <p class="faq-cta-desc">We're always available for a free, no-pressure conversation. Call us, email us, or just reach out — we're here to help your family navigate this with clarity and compassion.</p>
+        <a class="faq-cta-btn" href="tel:4809399731">📞 Call Us Free</a>
+        <a class="faq-cta-btn" href="mailto:Foreverhomeplacement@gmail.com" style="margin-top:-0.5rem">✉️ Send an Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-grid"></div>
+    <div class="about-stat-grid">
+      <div class="astat">
+        <div class="astat-num">Free</div>
+        <div class="astat-label">To Families Always</div>
+      </div>
+      <div class="astat">
+        <div class="astat-num">24/7</div>
+        <div class="astat-label">Always Available</div>
+      </div>
+      <div class="astat">
+        <div class="astat-num">AZ</div>
+        <div class="astat-label">Statewide Network</div>
+      </div>
+      <div class="astat">
+        <div class="astat-num">💚</div>
+        <div class="astat-label">Family First Always</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="sec-tag">About Us</div>
+    <h2 class="sec-title">Trusted <em>Eldercare<br>Advisors</em> for Arizona.</h2>
+    <p class="about-body">At Forever Home Placement, we understand that finding the right senior living option for your loved one is one of the most important — and emotional — decisions a family can make. We are here to make that process easier, clearer, and completely supported.</p>
+    <p class="about-body">Based in San Tan Valley, Arizona, we serve families across the state with compassion, expertise, and a deep commitment to doing what's right for your loved one — not just what's convenient.</p>
+    <p class="about-body">Don't wait until a crisis forces your hand. Call us today for a free consultation and let's build a plan together.</p>
+    <div class="contact-rows">
+      <div class="contact-row">
+        <span class="cr-icon">📞</span>
+        <div>
+          <div class="cr-label">Phone</div>
+          <a href="tel:4809399731">(480) 939-9731</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="cr-icon">✉️</span>
+        <div>
+          <div class="cr-label">Email</div>
+          <a href="mailto:Foreverhomeplacement@gmail.com">Foreverhomeplacement@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="cr-icon">📍</span>
+        <div>
+          <div class="cr-label">Location</div>
+          <div>San Tan Valley, AZ · Serving All of Arizona</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="cr-icon">🕐</span>
+        <div>
+          <div class="cr-label">Availability</div>
+          <div>Always Available — Call Anytime</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title">
+    Let's find your<br>
+    loved one their<br>
+    <em>forever home.</em>
+  </h2>
+  <div class="cta-right">
+    <div class="cta-detail"><span class="cd-icon">📞</span><a href="tel:4809399731">(480) 939-9731</a></div>
+    <div class="cta-detail"><span class="cd-icon">✉️</span><a href="mailto:Foreverhomeplacement@gmail.com">Foreverhomeplacement@gmail.com</a></div>
+    <div class="cta-detail"><span class="cd-icon">✦</span>100% Free service for all families</div>
+    <div class="cta-detail"><span class="cd-icon">🕐</span>Always available — no wait, no pressure</div>
+    <div class="cta-detail"><span class="cd-icon">📍</span>San Tan Valley, AZ · Serving all of Arizona</div>
+    <div class="cta-btns">
+      <a class="btn-cta" href="tel:4809399731">📞 Call Now — Free</a>
+      <a class="btn-cta-ghost" href="mailto:Foreverhomeplacement@gmail.com">✉️ Email Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Forever <span>Home</span> Placement</div>
+  <div class="footer-copy">© 2025 Forever Home Placement Service · San Tan Valley, AZ · All Rights Reserved</div>
+  <div class="footer-contact">(480) 939-9731</div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+
+  // Interactive tabs
+  function showStep(idx, btn) {
+    document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.step-panel')[idx].classList.add('active');
+  }
+
+  // FAQ accordion
+  function toggleFAQ(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
